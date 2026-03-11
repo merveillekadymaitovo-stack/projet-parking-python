@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>DreamPark – Partie 4</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #111827;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #2563EB;
+        }
+        h1 {
+            font-size: 32px;
+            border-bottom: 3px solid #2563EB;
+            padding-bottom: 10px;
+        }
+        h2 {
+            margin-top: 40px;
+            font-size: 24px;
+        }
+        h3 {
+            margin-top: 25px;
+            font-size: 18px;
+        }
+        p {
+            font-size: 15px;
+        }
+        ul {
+            margin-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        code {
+            background-color: #e5e7eb;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+        }
+        pre {
+            background-color: #111827;
+            color: #f9fafb;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        .section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 13px;
+            color: #6b7280;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1> DreamPark – Partie 4</h1>
+
+<p>
+<b>Université Toulouse 2 – Jean Jaurès</b><br>
+<br>
+Projet Python – Système de gestion de parking
+</p>
+
+<div class="section">
+    <h2> Objectifs de la Partie 4</h2>
+    <ul>
+        <li>Développer une <b>interface graphique complète</b> avec Tkinter</li>
+        <li>Respecter l’architecture <b>MVC (Modèle – Vue – Contrôleur)</b></li>
+        <li>Connecter l’interface aux fonctionnalités des Parties 2 et 3</li>
+        <li>Proposer une interface <b>ergonomique, moderne et dynamique</b></li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2> Architecture de la Partie 4</h2>
+    <pre>
+partie4/
+├── controller/
+│   ├── gui_controller.py
+├── view/
+│   ├── entree_view.py
+│   ├── sortie_view.py
+│   ├── panneau_view.py
+│   └── statistiques_view.py
+│
+└── main_gui.py
+    </pre>
+    <p>
+        Les contrôleurs restent dans <code>partie2/controller</code> et les modèles
+        dans <code>partie2/model</code> et <code>partie3/model</code>.
+    </p>
+</div>
+
+<div class="section">
+    <h2> Fonctionnalités principales</h2>
+
+    <h3> Entrée d’un véhicule</h3>
+    <ul>
+        <li>Formulaire multi-étapes</li>
+        <li>Création du véhicule</li>
+        <li>Attribution automatique d’une place</li>
+        <li>Génération d’un ticket</li>
+        <li>Téléportation simulée</li>
+    </ul>
+
+    <h3> Sortie d’un véhicule</h3>
+    <ul>
+        <li>Recherche par ticket ou immatriculation</li>
+        <li>Calcul de la durée et du montant</li>
+        <li>Libération automatique de la place</li>
+    </ul>
+
+    <h3> Panneau de contrôle</h3>
+    <ul>
+        <li>Nombre de places disponibles en temps réel</li>
+        <li>Barre de progression dynamique</li>
+        <li>Mise à jour automatique après entrée/sortie</li>
+    </ul>
+
+    <h3> Statistiques</h3>
+    <ul>
+        <li>KPI : véhicules, revenus, durée moyenne, abonnés</li>
+        <li>Graphiques Matplotlib intégrés</li>
+        <li>Actualisation dynamique des données</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2> Mise à jour automatique</h2>
+    <p>
+        Les vues <b>Panneau</b> et <b>Statistiques</b> se mettent à jour automatiquement
+        après chaque entrée ou sortie grâce à des appels directs aux contrôleurs
+        et à l’utilisation de <code>Tk.after()</code>.
+    </p>
+</div>
+
+<div class="section">
+    <h2> Respect du patron MVC</h2>
+    <ul>
+        <li><b>Modèle</b> : données et règles métier</li>
+        <li><b>Contrôleur</b> : logique applicative</li>
+        <li><b>Vue</b> : interface graphique uniquement</li>
+    </ul>
+    <p>
+        Aucune vue n’accède directement aux modèles.
+        Toute interaction passe par un contrôleur.
+    </p>
+</div>
+
+<div class="section">
+    <h2> Lancement de l’application</h2>
+    <pre>python -m partie4.main_gui</pre>
+</div>
+
+<div class="section">
+    <h2> Technologies utilisées</h2>
+    <ul>
+        <li>Python 3</li>
+        <li>Tkinter</li>
+        <li>Matplotlib</li>
+        <li>Architecture MVC</li>
+        <li>JSON (persistance)</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2> État du projet</h2>
+    <ul>
+        <li>Architecture complète</li>
+        <li>Interface graphique fonctionnelle</li>
+        <li>Communication correcte entre les parties</li>
+        <li>Projet prêt pour évaluation</li>
+    </ul>
+</div>
+
+<div class="footer">
+    Projet réalisé dans le cadre du module Programmation Python<br>
+    Licence MIASHS – Université Toulouse 2 – Jean Jaurès
+</div>
+
+</body>
+</html>

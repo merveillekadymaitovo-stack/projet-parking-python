@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DreamPark – Documentation Complète de la partie2: use case "reprendre la voiture"</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    margin: 0;
+}
+header {
+    background: #0066cc;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+main {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+main h1, main h2, main h3 { color: #004c99; }
+
+pre {
+    background: #eef3fa;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    border-left: 4px solid #0066cc;
+}
+
+.notice {
+    background: #e7f4ff;
+    border-left: 4px solid #1a73e8;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.9em;
+    color: #777;
+    margin: 40px 0;
+}
+
+.mermaid {
+    background: #eef3fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #0066cc;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true });</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1> DreamPark – Documentation Complète de la partie2: use case "reprendre la voiture"</h1>
+    <p>Projet de Parking Intelligent — Architecture MVC</p>
+</header>
+
+<main>
+
+<!-- INTRO -->
+<section id="intro">
+    <h2>1. Présentation du projet</h2>
+    <p>La <strong>Partie 2</strong> du projet DreamPark implémente le use case <strong>“Reprendre la voiture”</strong>, c’est‑à‑dire la sortie complète d’un véhicule du parking :</p>
+    <ul>
+        <li>Recherche du ticket actif</li>
+        <li>Calcul de la durée de stationnement</li>
+        <li>Calcul du montant à payer</li>
+        <li>Téléportation du véhicule vers la sortie</li>
+        <li>Libération de la place</li>
+        <li>Clôture du ticket</li>
+        <li>Mise à jour du panneau d’affichage</li>
+    </ul>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="archi">
+    <h2>2. Architecture générale (MVC)</h2>
+
+<pre>
+MODEL       → Ticket, Place, Parking, Voiture
+CONTROLLER  → SortieController, TeleporteurController, PanneauController
+VIEW        → ConsoleView + MenuView
+</pre>
+
+<div class="notice">
+     <strong>La Partie 2 respecte strictement l’architecture MVC et s’appuie sur les modèles et contrôleurs de la Partie 1.</strong>
+</div>
+
+</section>
+
+<!-- SPECIFICATIONS -->
+<section id="specs">
+    <h2>3. Spécifications Fonctionnelles — Use Case “Reprendre la voiture”</h2>
+
+    <p>Le scénario principal est la sortie automatique du véhicule :</p>
+
+    <ol>
+        <li>Le client saisit son immatriculation</li>
+        <li>Le système retrouve le ticket actif</li>
+        <li>La durée de stationnement est calculée</li>
+        <li>Le montant total est déterminé</li>
+        <li>Le téléporteur ramène la voiture à l’accès</li>
+        <li>La place est libérée</li>
+        <li>Le ticket est clôturé</li>
+        <li>Le panneau est mis à jour</li>
+    </ol>
+</section>
+
+<!-- SEQUENCE DIAGRAM -->
+<section id="sequence">
+    <h2>4. Diagramme de séquence — partie2: "reprendre la voiture"</h2>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Client
+    participant MenuView
+    participant SortieController
+    participant Parking
+    participant Teleporteur
+    participant Place
+    participant Panneau
+
+    Client->>MenuView: 1. Saisir immatriculation
+    MenuView->>SortieController: 2. procedure_sortie(immat)
+    SortieController->>Parking: 3. trouver_ticket_actif()
+    Parking-->>SortieController: 4. Ticket trouvé
+
+    SortieController->>SortieController: 5. Calcul durée + montant
+
+    SortieController->>Teleporteur: 6. teleporter(voiture, place)
+    Teleporteur-->>SortieController: 7. Confirmation
+
+    SortieController->>Place: 8. liberer()
+    Place-->>SortieController: 9. Place libérée
+
+    SortieController->>Parking: 10. Clôturer ticket
+    Parking-->>SortieController: 11. Ticket clôturé
+
+    SortieController->>Panneau: 12. get_places()
+    Panneau-->>Client: 13. Mise à jour affichage
+
+    SortieController-->>MenuView: 14. Ticket de sortie
+    MenuView-->>Client: 15. Affichage final
+</div>
+
+<h3>Commentaire du diagramme de séquence</h3>
+<p>
+Ce diagramme illustre l’enchaînement exact des interactions entre les acteurs du système lors de la sortie d’un véhicule.  
+Il met en évidence :
+</p>
+<ul>
+    <li>la centralisation de la logique métier dans <strong>SortieController</strong>,</li>
+    <li>le rôle du <strong>Parking</strong> dans la recherche du ticket actif,</li>
+    <li>la simulation de la téléportation via <strong>TeleporteurController</strong>,</li>
+    <li>la libération de la place directement sur l’objet <strong>Place</strong>,</li>
+    <li>la mise à jour du panneau via <strong>PanneauController</strong>.</li>
+</ul>
+<p>
+Ce diagramme montre clairement que la vue (<strong>MenuView</strong>) ne contient aucune logique métier : elle se contente de transmettre les informations et d’afficher le résultat.
+</p>
+
+</section>
+
+<!-- ACTIVITY DIAGRAM -->
+<section>
+  <h2>5. Diagramme d’activité partie2: "Reprendre la voiture"</h2>
+
+  <div class="mermaid">
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'12px'}}}%%
+flowchart TD
+    Start([Début]) --> A[Client saisit immatriculation]
+    A --> B[Rechercher ticket actif]
+    B --> Decision1{Ticket trouvé?}
+
+    Decision1 -->|non| Z[Erreur: aucun ticket] --> End1([Fin])
+
+    Decision1 -->|oui| C[Calcul durée]
+    C --> D[Calcul montant]
+    D --> E[Téléporter véhicule vers sortie]
+    E --> F[Libérer place]
+    F --> G[Clôturer ticket]
+    G --> H[Mettre à jour panneau]
+    H --> End2([Fin])
+
+    style Start fill:#8B0000
+    style End1 fill:#8B0000
+    style End2 fill:#8B0000
+    style Decision1 fill:#40E0D0
+    style A fill:#00CED1
+    style B fill:#00CED1
+    style C fill:#00CED1
+    style D fill:#00CED1
+    style E fill:#00CED1
+    style F fill:#00CED1
+    style G fill:#00CED1
+    style H fill:#00CED1
+    style Z fill:#00CED1
+  </div>
+
+<h3>Commentaire du diagramme d’activité</h3>
+<p>
+Ce diagramme décrit le <strong>flux logique</strong> du use case “Reprendre la voiture”.  
+Il met en évidence :
+</p>
+<ul>
+    <li>la condition d’existence d’un ticket actif,</li>
+    <li>les étapes de calcul (durée + montant),</li>
+    <li>la téléportation du véhicule,</li>
+    <li>la libération de la place,</li>
+    <li>la mise à jour du panneau d’affichage.</li>
+</ul>
+<p>
+Ce diagramme montre que la sortie est un processus <strong>séquentiel</strong> et <strong>sans retour arrière</strong> : une fois la place libérée et le ticket clôturé, l’opération est terminée.
+</p>
+
+</section>
+
+<!-- CLASS DIAGRAM -->
+<section id="class-diagram">
+    <h2>6. Diagramme de classes — Partie 2</h2>
+
+    <div class="mermaid">
+%%{init: {'theme':'base', 'themeVariables': {
+    'primaryColor': '#00CED1',
+    'primaryBorderColor': '#008B8B',
+    'lineColor': '#008B8B',
+    'fontSize': '12px',
+    'edgeLabelBackground':'#eef3fa'
+}}}%%
+classDiagram
+    direction TB
+
+    class Voiture {
+        +immatriculation : str
+        +longueur : float
+        +hauteur : float
+    }
+
+    class Place {
+        +id : str
+        +niveau : int
+        +longueur_max : float
+        +hauteur_max : float
+        +occupee : bool
+        +occuper(voiture)
+        +liberer()
+        +est_disponible() bool
+        +est_compatible(voiture) bool
+    }
+
+    class Ticket {
+        +numero : str
+        +voiture : Voiture
+        +place : Place
+        +date_entree : datetime
+        +date_sortie : datetime
+        +services : list
+        +montant : float
+        +est_actif() bool
+        +cloturer(date_sortie, montant)
+    }
+
+    class Parking {
+        -_places : list~Place~
+        -_tickets : list~Ticket~
+        +affecter_place(voiture) Place
+        +liberer_place(id) bool
+        +trouver_ticket_actif(immat) Ticket
+        +ajouter_ticket(ticket)
+    }
+
+    class TeleporteurController {
+        +teleporter(voiture, place) str
+    }
+
+    class SortieController {
+        +procedure_sortie(immat) dict
+        -_calculer_duree(date) float
+        -_calculer_montant(duree, ticket) float
+    }
+
+    class PanneauController {
+        +get_places()
+    }
+
+    Parking "1" --> "*" Place
+    Parking "1" --> "*" Ticket
+    Ticket "1" --> "1" Voiture
+    Ticket "1" --> "1" Place
+    SortieController --> Parking
+    SortieController --> TeleporteurController
+    SortieController --> PanneauController
+    TeleporteurController --> Voiture
+    TeleporteurController --> Place
+    </div>
+
+<h3>Commentaire du diagramme de classes</h3>
+<p>
+Ce diagramme présente la structure objet de la Partie 2.  
+Il montre clairement :
+</p>
+<ul>
+    <li>la relation <strong>Parking → Place</strong> (composition),</li>
+    <li>la relation <strong>Parking → Ticket</strong>,</li>
+    <li>le lien direct entre <strong>Ticket</strong>, <strong>Voiture</strong> et <strong>Place</strong>,</li>
+    <li>la dépendance du <strong>SortieController</strong> envers Parking, TeleporteurController et PanneauController.</li>
+</ul>
+<p>
+Ce diagramme confirme que la Partie 2 respecte parfaitement le modèle MVC :  
+les contrôleurs orchestrent, les modèles stockent l’état, et les vues affichent les résultats.
+</p>
+
+</section>
+
+<!-- MODELS -->
+<section id="models">
+    <h2>7. Modèles (model/)</h2>
+
+    <h3> Ticket</h3>
+    <p>Contient voiture, place, date d’entrée, date de sortie, services, montant. Gère la clôture du ticket.</p>
+
+    <h3> Parking</h3>
+    <p>Recherche du ticket actif, libération de place, mise à jour du nombre de places disponibles.</p>
+
+    <h3> Place</h3>
+    <p>Libération, occupation, compatibilité véhicule.</p>
+
+    <h3> Voiture</h3>
+    <p>Immatriculation, dimensions, historique.</p>
+</section>
+
+<!-- CONTROLLERS -->
+<section id="controllers">
+    <h2>8. Contrôleurs (controller/)</h2>
+    <ul>
+        <li><strong>SortieController</strong> – orchestre tout le scénario de sortie</li>
+        <li><strong>TeleporteurController</strong> – simule la téléportation</li>
+        <li><strong>PanneauController</strong> – met à jour l’affichage</li>
+    </ul>
+</section>
+
+<!-- VIEWS -->
+<section id="views">
+    <h2>9. Vues (view/)</h2>
+
+    <h3>MenuView + ConsoleView</h3>
+    <p>Affiche le ticket de sortie, les erreurs éventuelles et l’état du parking.</p>
+
+<pre>
+cd partie2
+python -m view.main_view
+</pre>
+
+</section>
+
+<!-- TESTS -->
+<section id="tests">
+   <h2>10. Tests unitaires et d’intégration</h2>
+
+   <p>La Partie 2 est validée par les tests suivants :</p>
+
+    <ul>
+        <li><code>test_sortie.py</code> → libération de place</li>
+        <li><code>test_ticket.py</code> → création + services</li>
+        <li><code>test_teleporteur.py</code> → téléportation</li>
+        <li><code>test_parking.py</code> → cohérence des places</li>
+        <li><code>test_place.py</code>, <code>test_voiture.py</code>, etc. (réutilisation de la Partie 1)</li>
+    </ul>
+
+    <p><strong>Résultat :</strong> 19 tests passés avec succès.</p>
+
+<pre>
+cd partie2
+python -m pytest -v
+</pre>
+
+</section>
+
+<!-- EXECUTION -->
+<section id="run">
+    <h2>11. Exécution — Partie 2</h2>
+
+<pre>
+cd partie2
+python -m view.main_view
+</pre>
+
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+    <h2>12. Auteur</h2>
+    <p>Projet réalisé par <strong>kady merveille MAITOVO & annie claudia GACUTI</strong><br>Licence Informatique SHS — UT2J</p>
+</section>
+
+</main>
+
+<div class="footer">
+    DreamPark © Projet universitaire – Tous droits réservés
+</div>
+
+</body>
+</html>

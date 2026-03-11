@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>DreamPark - Bienvenue</title>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f8;
+    color: #333;
+    margin: 0;
+    padding: 40px;
+    line-height: 1.6;
+}
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+h1 {
+    color: #0066cc;
+    text-align: center;
+    border-bottom: 3px solid #0066cc;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+h2 {
+    color: #004c99;
+    margin-top: 30px;
+}
+.intro-card {
+    background: #eef3fa;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #0066cc;
+    margin: 25px 0;
+}
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+.feature {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+.feature h4 {
+    color: #0066cc;
+    margin-top: 0;
+}
+code {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>DreamPark - Documentation Technique</h1>
+    
+    
+    <div class="intro-card">
+        <h2>Bienvenue</h2>
+        <p>Cette documentation technique couvre l'ensemble du système de gestion de parking intelligent DreamPark.</p>
+        <p>Utilisez le menu de navigation sur la gauche pour explorer les différents modules du système.</p>
+    </div>
+    
+    <h2>Architecture</h2>
+    <p>Le système est structuré en plusieurs couches :</p>
+    
+    <div class="feature-list">
+        <div class="feature">
+            <h4>Modèles</h4>
+            <p>Entités métier (Client, Parking, Place...)</p>
+        </div>
+        <div class="feature">
+            <h4>Contrôleurs</h4>
+            <p>Logique métier et coordination</p>
+        </div>
+        <div class="feature">
+            <h4>Données</h4>
+            <p>Persistance et accès aux données</p>
+        </div>
+        <div class="feature">
+            <h4>Vues</h4>
+            <p>Interface utilisateur</p>
+        </div>
+    </div>
+    
+    <h2>Comment naviguer</h2>
+    <ol>
+        <li>Sélectionnez un module dans le menu latéral</li>
+        <li>La documentation s'affichera dans cette zone</li>
+        <li>Explorez les classes, méthodes et exemples</li>
+    </ol>
+    
+    <div style="margin-top: 40px; text-align: center; color: #666;">
+        <p>Documentation générée automatiquement avec Python pydoc</p>
+        <p>AUTEURS: MAITOVO kady merveille & GACUTI annie claudia</p>
+        <p>© 2025 DreamPark System</p>
+    </div>
+</div>
+</body>
+</html>

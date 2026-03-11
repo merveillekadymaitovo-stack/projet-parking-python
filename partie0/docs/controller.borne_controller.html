@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module controller.borne_controller</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="controller.html" class="white">controller</a>.borne_controller</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cetudiant%5Cdocuments%5Cprojet_python%5Cpartie0%5Ccontroller%5Cborne_controller.py">c:\users\etudiant\documents\projet_python\partie0\controller\borne_controller.py</a></td></tr></table>
+    <p><span class="code">Module&nbsp;borne_controller<br>
+=======================<br>
+@auteurs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Kady&nbsp;Merveille&nbsp;MAITOVO<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;annie&nbsp;claudia&nbsp;GACUTI<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Ce&nbsp;module&nbsp;définit&nbsp;la&nbsp;classe&nbsp;:class:`<a href="#BorneController">BorneController</a>`,&nbsp;représentant&nbsp;la&nbsp;borne<br>
+de&nbsp;tickets&nbsp;et&nbsp;de&nbsp;paiement&nbsp;du&nbsp;parking&nbsp;DreamPark.<br>
+&nbsp;<br>
+Contexte&nbsp;d’utilisation<br>
+----------------------<br>
+La&nbsp;borne&nbsp;est&nbsp;utilisée&nbsp;par&nbsp;les&nbsp;clients&nbsp;pour&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;obtenir&nbsp;un&nbsp;ticket&nbsp;de&nbsp;stationnement,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;choisir&nbsp;un&nbsp;mode&nbsp;de&nbsp;paiement&nbsp;(CB&nbsp;ou&nbsp;espèces),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;souscrire&nbsp;ou&nbsp;résilier&nbsp;un&nbsp;abonnement,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;demander&nbsp;des&nbsp;services&nbsp;(livraison,&nbsp;entretien,&nbsp;maintenance).<br>
+&nbsp;<br>
+Attributs<br>
+---------<br>
+parking&nbsp;:&nbsp;Parking<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Instance&nbsp;du&nbsp;parking.<br>
+client&nbsp;:&nbsp;Client<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Client&nbsp;en&nbsp;cours&nbsp;de&nbsp;traitement.<br>
+&nbsp;<br>
+Méthodes<br>
+--------<br>
+delivrer_ticket(client)&nbsp;-&gt;&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Génère&nbsp;un&nbsp;ticket&nbsp;pour&nbsp;le&nbsp;client.<br>
+proposer_services()&nbsp;-&gt;&nbsp;list[str]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Retourne&nbsp;la&nbsp;liste&nbsp;des&nbsp;services&nbsp;disponibles.<br>
+proposer_abonnements(client)&nbsp;-&gt;&nbsp;list[str]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Retourne&nbsp;les&nbsp;abonnements&nbsp;proposés&nbsp;au&nbsp;client.<br>
+proposer_type_paiement()&nbsp;-&gt;&nbsp;list[str]<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Retourne&nbsp;les&nbsp;modes&nbsp;de&nbsp;paiement&nbsp;disponibles.<br>
+recuperer_infos_carte(client)&nbsp;-&gt;&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Simule&nbsp;la&nbsp;lecture&nbsp;d’une&nbsp;carte&nbsp;d’abonnement.<br>
+&nbsp;<br>
+Exemple<br>
+-------<br>
+&gt;&gt;&gt;&nbsp;borne&nbsp;=&nbsp;<a href="#BorneController">BorneController</a>(parking)<br>
+&gt;&gt;&gt;&nbsp;borne.delivrer_ticket(client)<br>
+"Ticket&nbsp;délivré&nbsp;-&nbsp;Téléporteur&nbsp;activé"</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="controller.borne_controller.html#BorneController">BorneController</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="BorneController">class <strong>BorneController</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#BorneController">BorneController</a>(parking)<br>
+&nbsp;<br>
+Contrôleur&nbsp;de&nbsp;gestion&nbsp;des&nbsp;bornes&nbsp;DreamPark.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="BorneController-__init__"><strong>__init__</strong></a>(self, parking)</dt><dd><span class="code">Initialise&nbsp;la&nbsp;borne&nbsp;avec&nbsp;une&nbsp;référence&nbsp;au&nbsp;parking.</span></dd></dl>
+
+<dl><dt><a name="BorneController-delivrer_ticket"><strong>delivrer_ticket</strong></a>(self, client)</dt><dd><span class="code">Délivre&nbsp;un&nbsp;ticket&nbsp;pour&nbsp;le&nbsp;client.</span></dd></dl>
+
+<dl><dt><a name="BorneController-proposer_abonnements"><strong>proposer_abonnements</strong></a>(self, client)</dt><dd><span class="code">Retourne&nbsp;les&nbsp;abonnements&nbsp;proposés&nbsp;au&nbsp;client.</span></dd></dl>
+
+<dl><dt><a name="BorneController-proposer_services"><strong>proposer_services</strong></a>(self)</dt><dd><span class="code">Retourne&nbsp;la&nbsp;liste&nbsp;des&nbsp;services&nbsp;disponibles.</span></dd></dl>
+
+<dl><dt><a name="BorneController-proposer_type_paiement"><strong>proposer_type_paiement</strong></a>(self)</dt><dd><span class="code">Retourne&nbsp;les&nbsp;modes&nbsp;de&nbsp;paiement&nbsp;disponibles.</span></dd></dl>
+
+<dl><dt><a name="BorneController-recuperer_infos_carte"><strong>recuperer_infos_carte</strong></a>(self, client)</dt><dd><span class="code">Simule&nbsp;la&nbsp;lecture&nbsp;d’une&nbsp;carte&nbsp;d’abonnement.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

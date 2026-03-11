@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module controller.teleporteur_controller</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="controller.html" class="white">controller</a>.teleporteur_controller</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cetudiant%5Cdocuments%5Cprojet_python%5Cpartie0%5Ccontroller%5Cteleporteur_controller.py">c:\users\etudiant\documents\projet_python\partie0\controller\teleporteur_controller.py</a></td></tr></table>
+    <p><span class="code">Module&nbsp;teleporteur_controller<br>
+=============================<br>
+@auteurs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Kady&nbsp;Merveille&nbsp;MAITOVO<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;annie&nbsp;claudia&nbsp;GACUTI<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Ce&nbsp;module&nbsp;définit&nbsp;la&nbsp;classe&nbsp;:class:`<a href="#TeleporteurController">TeleporteurController</a>`,&nbsp;représentant<br>
+les&nbsp;téléporteurs&nbsp;du&nbsp;parking&nbsp;DreamPark.<br>
+&nbsp;<br>
+Contexte&nbsp;d’utilisation<br>
+----------------------<br>
+Les&nbsp;téléporteurs&nbsp;permettent&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;de&nbsp;garer&nbsp;une&nbsp;voiture&nbsp;sur&nbsp;une&nbsp;place&nbsp;attribuée,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;de&nbsp;restituer&nbsp;une&nbsp;voiture&nbsp;au&nbsp;client&nbsp;lors&nbsp;de&nbsp;la&nbsp;sortie,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;de&nbsp;gérer&nbsp;les&nbsp;cas&nbsp;particuliers&nbsp;des&nbsp;super&nbsp;abonnés&nbsp;(priorité).<br>
+&nbsp;<br>
+Attributs<br>
+---------<br>
+parking&nbsp;:&nbsp;Parking<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Instance&nbsp;du&nbsp;parking.<br>
+place&nbsp;:&nbsp;Place<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Place&nbsp;attribuée&nbsp;au&nbsp;client.<br>
+voiture&nbsp;:&nbsp;Voiture<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Voiture&nbsp;à&nbsp;téléporter.<br>
+&nbsp;<br>
+Méthodes<br>
+--------<br>
+teleporter_voiture(voiture,&nbsp;place)&nbsp;-&gt;&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Téléporte&nbsp;une&nbsp;voiture&nbsp;vers&nbsp;une&nbsp;place&nbsp;donnée.<br>
+teleporter_voiture_super_abonne(voiture)&nbsp;-&gt;&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Téléporte&nbsp;une&nbsp;voiture&nbsp;prioritairement&nbsp;pour&nbsp;un&nbsp;super&nbsp;abonné.<br>
+&nbsp;<br>
+Exemple<br>
+-------<br>
+&gt;&gt;&gt;&nbsp;tel&nbsp;=&nbsp;<a href="#TeleporteurController">TeleporteurController</a>(parking)<br>
+&gt;&gt;&gt;&nbsp;tel.teleporter_voiture(voiture,&nbsp;place)<br>
+"Voiture&nbsp;AB-123-CD&nbsp;téléportée&nbsp;vers&nbsp;la&nbsp;place&nbsp;B5"</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="controller.teleporteur_controller.html#TeleporteurController">TeleporteurController</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="TeleporteurController">class <strong>TeleporteurController</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#TeleporteurController">TeleporteurController</a>(parking)<br>
+&nbsp;<br>
+Contrôleur&nbsp;de&nbsp;gestion&nbsp;des&nbsp;téléporteurs&nbsp;DreamPark.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="TeleporteurController-__init__"><strong>__init__</strong></a>(self, parking)</dt><dd><span class="code">Initialise&nbsp;un&nbsp;téléporteur&nbsp;avec&nbsp;le&nbsp;parking&nbsp;associé.</span></dd></dl>
+
+<dl><dt><a name="TeleporteurController-teleporter_voiture"><strong>teleporter_voiture</strong></a>(self, voiture, place)</dt><dd><span class="code">Téléporte&nbsp;une&nbsp;voiture&nbsp;vers&nbsp;une&nbsp;place&nbsp;donnée.</span></dd></dl>
+
+<dl><dt><a name="TeleporteurController-teleporter_voiture_super_abonne"><strong>teleporter_voiture_super_abonne</strong></a>(self, voiture)</dt><dd><span class="code">Téléporte&nbsp;une&nbsp;voiture&nbsp;prioritairement&nbsp;pour&nbsp;un&nbsp;super&nbsp;abonné.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

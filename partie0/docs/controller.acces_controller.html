@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module controller.acces_controller</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="controller.html" class="white">controller</a>.acces_controller</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cetudiant%5Cdocuments%5Cprojet_python%5Cpartie0%5Ccontroller%5Cacces_controller.py">c:\users\etudiant\documents\projet_python\partie0\controller\acces_controller.py</a></td></tr></table>
+    <p><span class="code">Module&nbsp;acces_controller<br>
+=======================<br>
+@auteurs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Kady&nbsp;Merveille&nbsp;MAITOVO<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;annie&nbsp;claudia&nbsp;GACUTI<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Ce&nbsp;module&nbsp;définit&nbsp;le&nbsp;contrôleur&nbsp;:class:`<a href="#AccesController">AccesController</a>`,&nbsp;chargé&nbsp;de&nbsp;gérer<br>
+les&nbsp;opérations&nbsp;liées&nbsp;aux&nbsp;accès&nbsp;du&nbsp;parking&nbsp;DreamPark.<br>
+&nbsp;<br>
+Contexte&nbsp;d’utilisation<br>
+----------------------<br>
+Chaque&nbsp;accès&nbsp;est&nbsp;équipé&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;d’une&nbsp;caméra&nbsp;(pour&nbsp;capturer&nbsp;immatriculation&nbsp;et&nbsp;dimensions),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;d’une&nbsp;borne&nbsp;à&nbsp;tickets&nbsp;(paiement,&nbsp;abonnement),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;de&nbsp;téléporteurs&nbsp;(entrée&nbsp;et&nbsp;sortie),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;d’un&nbsp;panneau&nbsp;d’affichage&nbsp;(nombre&nbsp;de&nbsp;places&nbsp;disponibles).<br>
+&nbsp;<br>
+Le&nbsp;contrôleur&nbsp;coordonne&nbsp;ces&nbsp;composants&nbsp;pour&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;gérer&nbsp;l’entrée&nbsp;d’un&nbsp;client,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;attribuer&nbsp;une&nbsp;place&nbsp;via&nbsp;le&nbsp;modèle&nbsp;Parking,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;déclencher&nbsp;la&nbsp;téléportation,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;mettre&nbsp;à&nbsp;jour&nbsp;le&nbsp;panneau&nbsp;d’affichage.<br>
+&nbsp;<br>
+Attributs<br>
+---------<br>
+parking&nbsp;:&nbsp;Parking<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Instance&nbsp;unique&nbsp;du&nbsp;parking.<br>
+camera&nbsp;:&nbsp;Camera<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Caméra&nbsp;associée&nbsp;à&nbsp;l’accès.<br>
+borne&nbsp;:&nbsp;BorneController<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Borne&nbsp;de&nbsp;paiement&nbsp;et&nbsp;abonnement.<br>
+teleporteur_entree&nbsp;:&nbsp;TeleporteurController<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Téléporteur&nbsp;d’entrée.<br>
+teleporteur_sortie&nbsp;:&nbsp;TeleporteurController<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Téléporteur&nbsp;de&nbsp;sortie.<br>
+panneau&nbsp;:&nbsp;PanneauController<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Panneau&nbsp;indiquant&nbsp;les&nbsp;places&nbsp;disponibles.<br>
+&nbsp;<br>
+Méthodes<br>
+--------<br>
+lancer_procedure_entree(client)&nbsp;-&gt;&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Gère&nbsp;l’entrée&nbsp;d’un&nbsp;client&nbsp;:&nbsp;capture&nbsp;infos,&nbsp;attribue&nbsp;place,&nbsp;délivre&nbsp;ticket.<br>
+lancer_procedure_sortie(client)&nbsp;-&gt;&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Gère&nbsp;la&nbsp;sortie&nbsp;d’un&nbsp;client&nbsp;:&nbsp;valide&nbsp;ticket,&nbsp;libère&nbsp;place,&nbsp;téléporte&nbsp;voiture.<br>
+mettre_a_jour_panneau()&nbsp;-&gt;&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Met&nbsp;à&nbsp;jour&nbsp;le&nbsp;panneau&nbsp;d’affichage.<br>
+&nbsp;<br>
+Exemple<br>
+-------<br>
+&gt;&gt;&gt;&nbsp;acces&nbsp;=&nbsp;<a href="#AccesController">AccesController</a>(parking)<br>
+&gt;&gt;&gt;&nbsp;acces.lancer_procedure_entree(client)<br>
+"Ticket&nbsp;délivré&nbsp;-&nbsp;Place&nbsp;B5&nbsp;attribuée"</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="controller.acces_controller.html#AccesController">AccesController</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="AccesController">class <strong>AccesController</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#AccesController">AccesController</a>(parking)<br>
+&nbsp;<br>
+Contrôleur&nbsp;de&nbsp;gestion&nbsp;des&nbsp;accès&nbsp;DreamPark.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="AccesController-__init__"><strong>__init__</strong></a>(self, parking)</dt><dd><span class="code">Initialise&nbsp;le&nbsp;contrôleur&nbsp;avec&nbsp;le&nbsp;parking&nbsp;associé.</span></dd></dl>
+
+<dl><dt><a name="AccesController-lancer_procedure_entree"><strong>lancer_procedure_entree</strong></a>(self, client)</dt><dd><span class="code">Gère&nbsp;la&nbsp;procédure&nbsp;d’entrée&nbsp;d’un&nbsp;client.</span></dd></dl>
+
+<dl><dt><a name="AccesController-lancer_procedure_sortie"><strong>lancer_procedure_sortie</strong></a>(self, client)</dt><dd><span class="code">Gère&nbsp;la&nbsp;procédure&nbsp;de&nbsp;sortie&nbsp;d’un&nbsp;client.</span></dd></dl>
+
+<dl><dt><a name="AccesController-mettre_a_jour_panneau"><strong>mettre_a_jour_panneau</strong></a>(self)</dt><dd><span class="code">Met&nbsp;à&nbsp;jour&nbsp;le&nbsp;panneau&nbsp;d’affichage&nbsp;du&nbsp;parking.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

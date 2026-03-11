@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DreamPark – Documentation Complète de la Partie 3 : Statistiques et Supervision</title>
+
+<!-- STYLE (IDENTIQUE PARTIE 2) -->
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    margin: 0;
+}
+header {
+    background: #0066cc;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+main {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+main h1, main h2, main h3 {
+    color: #004c99;
+}
+
+pre {
+    background: #eef3fa;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    border-left: 4px solid #0066cc;
+}
+
+.notice {
+    background: #e7f4ff;
+    border-left: 4px solid #1a73e8;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.9em;
+    color: #777;
+    margin: 40px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DreamPark – Documentation Complète de la Partie 3</h1>
+    <p>Statistiques et Supervision — Architecture MVC</p>
+</header>
+
+<main>
+
+<section>
+    <h2>1. Présentation de la Partie 3</h2>
+
+    <p>
+        La <strong>Partie 3</strong> du projet DreamPark introduit une couche de
+        <strong>supervision et d’analyse</strong> reposant sur les données produites
+        par les parties précédentes.
+    </p>
+
+    <p>
+        Après l’implémentation :
+    </p>
+    <ul>
+        <li>du stationnement automatique (Partie 1),</li>
+        <li>de la sortie des véhicules et de la gestion des tickets (Partie 2),</li>
+    </ul>
+
+    <p>
+        cette partie permet d’obtenir une <strong>vision globale de l’activité du parking</strong>.
+    </p>
+
+    <div class="notice">
+        Objectif principal : transformer les données techniques
+        (tickets, durées, montants, occupation)
+        en indicateurs lisibles destinés à la supervision.
+    </div>
+</section>
+
+<section>
+    <h2>2. Architecture générale (MVC)</h2>
+
+<pre>
+MODEL       → Statistiques
+CONTROLLER  → StatistiquesController, SupervisionController
+VIEW        → SupervisionView (console)
+</pre>
+
+    <div class="notice">
+        La Partie 3 s’inscrit dans la continuité directe des Parties 1 et 2
+        et respecte strictement l’architecture MVC.
+    </div>
+</section>
+
+<section>
+    <h2>3. Spécifications fonctionnelles</h2>
+
+    <p>Le module de supervision permet de calculer automatiquement :</p>
+
+    <ul>
+        <li>le nombre total de passages,</li>
+        <li>la durée moyenne de stationnement,</li>
+        <li>le montant total généré,</li>
+        <li>la répartition des types de clients,</li>
+        <li>la répartition des services utilisés,</li>
+        <li>le taux d’occupation du parking.</li>
+    </ul>
+
+    <p>
+        Ces indicateurs sont calculés à partir des données persistées
+        par la Partie 2.
+    </p>
+</section>
+
+<section>
+    <h2>4. Fonctionnement général de la supervision</h2>
+
+    <ol>
+        <li>Chargement de l’état du parking depuis le fichier JSON</li>
+        <li>Lecture de l’historique des tickets</li>
+        <li>Calcul des durées et des montants</li>
+        <li>Analyse des répartitions statistiques</li>
+        <li>Affichage du rapport de supervision</li>
+    </ol>
+</section>
+
+<section>
+    <h2>5. Intégration Partie 2 vers Partie 3</h2>
+
+    <p>
+        La Partie 3 recharge l’état du parking via le fichier JSON généré en Partie 2 :
+    </p>
+
+<pre>
+parking = Parking.charger("partie2/parking.json")
+</pre>
+
+    <p>
+        Un mécanisme d’import intelligent permet d’utiliser les mêmes classes
+        Parking, Ticket et Place dans les deux parties, sans duplication de code.
+    </p>
+
+    <div class="notice">
+        Cette approche garantit la compatibilité entre les parties
+        tout en conservant l’intégrité des tests unitaires.
+    </div>
+</section>
+
+<section>
+    <h2>6. Description des classes principales</h2>
+
+    <h3>Statistiques</h3>
+    <p>
+        Cette classe analyse l’ensemble des tickets et calcule :
+    </p>
+    <ul>
+        <li>le total des passages,</li>
+        <li>la durée moyenne,</li>
+        <li>le montant total,</li>
+        <li>les répartitions clients et services,</li>
+        <li>le taux d’occupation.</li>
+    </ul>
+
+    <h3>StatistiquesController</h3>
+    <p>
+        Prépare les données statistiques destinées à la supervision.
+    </p>
+
+    <h3>SupervisionController</h3>
+    <p>
+        Orchestre la génération complète du rapport.
+    </p>
+
+    <h3>SupervisionView</h3>
+    <p>
+        Affiche les statistiques dans la console de manière claire et structurée.
+    </p>
+</section>
+
+<section>
+    <h2>7. Exemple de sortie console</h2>
+
+<pre>
+========================================
+STATISTIQUES DU PARKING
+========================================
+Total passages : 3
+Durée moyenne : 0.01 h
+Montant total : 1.25 €
+
+Répartition des types de clients :
+  - visiteur : 3
+
+Répartition des services utilisés :
+  (aucun service utilisé)
+
+Taux d'occupation : 4.4 %
+========================================
+</pre>
+</section>
+
+<section>
+    <h2>8. Tests unitaires</h2>
+
+    <p>
+        La Partie 3 est validée par des tests unitaires ciblant le calcul des statistiques.
+    </p>
+
+<pre>
+cd partie3
+python -m pytest
+</pre>
+
+    <div class="notice">
+        Tous les tests passent avec succès.
+    </div>
+</section>
+
+<section>
+    <h2>9. Conclusion</h2>
+
+    <p>
+        La Partie 3 complète le projet DreamPark en ajoutant une dimension analytique
+        essentielle au système.
+    </p>
+
+    <p>
+        Elle démontre la cohérence de l’architecture MVC, la réutilisation efficace
+        des données et la capacité du projet à évoluer vers un outil de supervision.
+    </p>
+</section>
+
+<section>
+    <h2>10. Auteurs</h2>
+    <p>
+        Projet réalisé par <strong>kady merveille MAITOVO &amp; annie claudia GACUTI</strong><br>
+        Licence Informatique SHS — UT2J
+    </p>
+</section>
+
+</main>
+
+<div class="footer">
+    DreamPark © Projet universitaire – Tous droits réservés
+</div>
+
+</body>
+</html>

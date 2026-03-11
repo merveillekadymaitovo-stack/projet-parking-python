@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module model.client</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="model.html" class="white">model</a>.client</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cetudiant%5Cdocuments%5Cprojet_python%5Cpartie0%5Cmodel%5Cclient.py">c:\users\etudiant\documents\projet_python\partie0\model\client.py</a></td></tr></table>
+    <p><span class="code">Module&nbsp;client<br>
+=============<br>
+@auteurs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Kady&nbsp;Merveille&nbsp;MAITOVO<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;annie&nbsp;claudia&nbsp;GACUTI<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Ce&nbsp;module&nbsp;définit&nbsp;la&nbsp;classe&nbsp;:class:`<a href="#Client">Client</a>`,&nbsp;représentant&nbsp;un&nbsp;utilisateur&nbsp;du<br>
+parking&nbsp;**DreamPark**.&nbsp;Le&nbsp;client&nbsp;est&nbsp;au&nbsp;cœur&nbsp;du&nbsp;système&nbsp;et&nbsp;interagit&nbsp;avec&nbsp;les<br>
+différents&nbsp;composants&nbsp;(accès,&nbsp;borne,&nbsp;téléporteur,&nbsp;panneau&nbsp;d’affichage).<br>
+&nbsp;<br>
+Contexte&nbsp;d’utilisation<br>
+----------------------<br>
+Un&nbsp;client&nbsp;peut&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;posséder&nbsp;une&nbsp;ou&nbsp;plusieurs&nbsp;voitures,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;souscrire&nbsp;à&nbsp;un&nbsp;abonnement&nbsp;(standard,&nbsp;premium,&nbsp;pack&nbsp;garanti),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;demander&nbsp;des&nbsp;services&nbsp;(livraison,&nbsp;entretien,&nbsp;maintenance),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;entrer&nbsp;et&nbsp;sortir&nbsp;du&nbsp;parking&nbsp;via&nbsp;un&nbsp;accès,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;consulter&nbsp;ses&nbsp;options&nbsp;et&nbsp;modifier&nbsp;ses&nbsp;préférences.<br>
+&nbsp;<br>
+Les&nbsp;passages&nbsp;des&nbsp;clients&nbsp;sont&nbsp;enregistrés&nbsp;pour&nbsp;établir&nbsp;des&nbsp;statistiques<br>
+de&nbsp;fréquentation&nbsp;et&nbsp;proposer&nbsp;des&nbsp;offres&nbsp;adaptées.<br>
+&nbsp;<br>
+Relations&nbsp;avec&nbsp;les&nbsp;autres&nbsp;classes<br>
+---------------------------------<br>
+-&nbsp;:class:`Voiture`&nbsp;:&nbsp;véhicule&nbsp;associé&nbsp;au&nbsp;client.<br>
+-&nbsp;:class:`Abonnement`&nbsp;:&nbsp;contrat&nbsp;liant&nbsp;le&nbsp;client&nbsp;au&nbsp;parking.<br>
+-&nbsp;:class:`Service`&nbsp;:&nbsp;permet&nbsp;de&nbsp;déclencher&nbsp;des&nbsp;opérations&nbsp;de&nbsp;maintenance&nbsp;ou&nbsp;livraison.<br>
+-&nbsp;:class:`Parking`&nbsp;:&nbsp;attribue&nbsp;des&nbsp;places&nbsp;selon&nbsp;le&nbsp;statut&nbsp;du&nbsp;client.<br>
+&nbsp;<br>
+Contraintes&nbsp;métier<br>
+------------------<br>
+-&nbsp;Un&nbsp;seul&nbsp;abonnement&nbsp;actif&nbsp;par&nbsp;client.<br>
+-&nbsp;Un&nbsp;client&nbsp;doit&nbsp;posséder&nbsp;au&nbsp;moins&nbsp;une&nbsp;voiture&nbsp;pour&nbsp;accéder&nbsp;au&nbsp;parking.<br>
+-&nbsp;Certains&nbsp;services&nbsp;sont&nbsp;réservés&nbsp;aux&nbsp;clients&nbsp;abonnés.<br>
+&nbsp;<br>
+Attributs<br>
+---------<br>
+nom&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nom&nbsp;du&nbsp;client.<br>
+adresse&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Adresse&nbsp;du&nbsp;client.<br>
+maVoiture&nbsp;:&nbsp;Voiture<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Voiture&nbsp;principale&nbsp;associée&nbsp;au&nbsp;client.<br>
+monAbonnement&nbsp;:&nbsp;Abonnement<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Abonnement&nbsp;actif&nbsp;du&nbsp;client.<br>
+nbFrequentations&nbsp;:&nbsp;int<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Nombre&nbsp;total&nbsp;de&nbsp;passages&nbsp;dans&nbsp;le&nbsp;parking.<br>
+estSuperAbonne&nbsp;:&nbsp;bool<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Indique&nbsp;si&nbsp;le&nbsp;client&nbsp;bénéficie&nbsp;du&nbsp;pack&nbsp;garanti.<br>
+&nbsp;<br>
+Méthodes<br>
+--------<br>
+s_abonner(abonnement)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Souscrit&nbsp;un&nbsp;abonnement&nbsp;et&nbsp;active&nbsp;les&nbsp;avantages&nbsp;associés.<br>
+se_desabonner()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Résilie&nbsp;l’abonnement&nbsp;en&nbsp;cours.<br>
+nouvelle_voiture(immat,&nbsp;hauteur,&nbsp;longueur)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Associe&nbsp;une&nbsp;nouvelle&nbsp;voiture&nbsp;au&nbsp;client.<br>
+demander_livraison(date,&nbsp;heure,&nbsp;adresse)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Demande&nbsp;la&nbsp;livraison&nbsp;de&nbsp;la&nbsp;voiture&nbsp;à&nbsp;une&nbsp;adresse&nbsp;donnée.<br>
+demander_entretien()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Demande&nbsp;un&nbsp;entretien&nbsp;du&nbsp;véhicule.<br>
+demander_maintenance()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Demande&nbsp;une&nbsp;maintenance&nbsp;du&nbsp;véhicule.<br>
+&nbsp;<br>
+Exemple<br>
+-------<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Client">Client</a>("Alice",&nbsp;"Toulouse")<br>
+&gt;&gt;&gt;&nbsp;c.nouvelle_voiture("AB-123-CD",&nbsp;1.8,&nbsp;4.0)<br>
+&gt;&gt;&gt;&nbsp;abo&nbsp;=&nbsp;Abonnement("Premium")<br>
+&gt;&gt;&gt;&nbsp;c.s_abonner(abo)<br>
+&gt;&gt;&gt;&nbsp;c.demander_livraison("2025-12-01",&nbsp;18,&nbsp;"Cinéma&nbsp;Toulouse")<br>
+&nbsp;<br>
+Notes&nbsp;pour&nbsp;les&nbsp;tests&nbsp;unitaires<br>
+------------------------------<br>
+-&nbsp;Vérifier&nbsp;qu’un&nbsp;client&nbsp;peut&nbsp;s’abonner&nbsp;et&nbsp;se&nbsp;désabonner&nbsp;correctement.<br>
+-&nbsp;Vérifier&nbsp;la&nbsp;création&nbsp;d’une&nbsp;nouvelle&nbsp;voiture.<br>
+-&nbsp;Tester&nbsp;les&nbsp;cas&nbsp;d’accès&nbsp;à&nbsp;un&nbsp;service&nbsp;sans&nbsp;abonnement.<br>
+-&nbsp;Compter&nbsp;correctement&nbsp;les&nbsp;fréquentations&nbsp;enregistrées.</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="model.client.html#Client">Client</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Client">class <strong>Client</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Client">Client</a>(nom,&nbsp;adresse)<br>
+&nbsp;<br>
+Classe&nbsp;<a href="#Client">Client</a><br>
+=============<br>
+&nbsp;<br>
+Représente&nbsp;un&nbsp;utilisateur&nbsp;du&nbsp;système&nbsp;**DreamPark**.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Client-__init__"><strong>__init__</strong></a>(self, nom, adresse)</dt><dd><span class="code">Initialise&nbsp;un&nbsp;client&nbsp;avec&nbsp;son&nbsp;nom&nbsp;et&nbsp;son&nbsp;adresse.</span></dd></dl>
+
+<dl><dt><a name="Client-demander_entretien"><strong>demander_entretien</strong></a>(self)</dt><dd><span class="code">Demande&nbsp;un&nbsp;entretien&nbsp;du&nbsp;véhicule.</span></dd></dl>
+
+<dl><dt><a name="Client-demander_livraison"><strong>demander_livraison</strong></a>(self, date, heure, adresse)</dt><dd><span class="code">Demande&nbsp;la&nbsp;livraison&nbsp;de&nbsp;la&nbsp;voiture&nbsp;à&nbsp;une&nbsp;adresse&nbsp;spécifique.</span></dd></dl>
+
+<dl><dt><a name="Client-demander_maintenance"><strong>demander_maintenance</strong></a>(self)</dt><dd><span class="code">Demande&nbsp;une&nbsp;maintenance&nbsp;du&nbsp;véhicule.</span></dd></dl>
+
+<dl><dt><a name="Client-nouvelle_voiture"><strong>nouvelle_voiture</strong></a>(self, immat, hauteur, longueur)</dt><dd><span class="code">Ajoute&nbsp;une&nbsp;voiture&nbsp;principale&nbsp;au&nbsp;client.</span></dd></dl>
+
+<dl><dt><a name="Client-s_abonner"><strong>s_abonner</strong></a>(self, abonnement)</dt><dd><span class="code">Souscrit&nbsp;à&nbsp;un&nbsp;abonnement&nbsp;et&nbsp;active&nbsp;les&nbsp;avantages&nbsp;associés.</span></dd></dl>
+
+<dl><dt><a name="Client-se_desabonner"><strong>se_desabonner</strong></a>(self)</dt><dd><span class="code">Résilie&nbsp;l’abonnement&nbsp;en&nbsp;cours&nbsp;du&nbsp;client.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

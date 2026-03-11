@@ -1,0 +1,365 @@
+{
+    "places": [
+        {
+            "id": "P0-01",
+            "numero": 1,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-02",
+            "numero": 2,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-03",
+            "numero": 3,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-04",
+            "numero": 4,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-05",
+            "numero": 5,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-06",
+            "numero": 6,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-07",
+            "numero": 7,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-08",
+            "numero": 8,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-09",
+            "numero": 9,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-10",
+            "numero": 10,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-11",
+            "numero": 11,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-12",
+            "numero": 12,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-13",
+            "numero": 13,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-14",
+            "numero": 14,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-15",
+            "numero": 15,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-16",
+            "numero": 16,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-17",
+            "numero": 17,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-18",
+            "numero": 18,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-19",
+            "numero": 19,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-20",
+            "numero": 20,
+            "niveau": 0,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-01",
+            "numero": 1,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-02",
+            "numero": 2,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-03",
+            "numero": 3,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-04",
+            "numero": 4,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-05",
+            "numero": 5,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-06",
+            "numero": 6,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-07",
+            "numero": 7,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-08",
+            "numero": 8,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-09",
+            "numero": 9,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-10",
+            "numero": 10,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-11",
+            "numero": 11,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-12",
+            "numero": 12,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-13",
+            "numero": 13,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-14",
+            "numero": 14,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-15",
+            "numero": 15,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-16",
+            "numero": 16,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-17",
+            "numero": 17,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-18",
+            "numero": 18,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-19",
+            "numero": 19,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P1-20",
+            "numero": 20,
+            "niveau": 1,
+            "longueur": 5.0,
+            "hauteur": 2.0,
+            "occupee": false
+        },
+        {
+            "id": "P0-21",
+            "numero": 21,
+            "niveau": 0,
+            "longueur": 6.0,
+            "hauteur": 2.5,
+            "occupee": false
+        },
+        {
+            "id": "P0-22",
+            "numero": 22,
+            "niveau": 0,
+            "longueur": 6.0,
+            "hauteur": 2.5,
+            "occupee": false
+        },
+        {
+            "id": "P0-23",
+            "numero": 23,
+            "niveau": 0,
+            "longueur": 6.0,
+            "hauteur": 2.5,
+            "occupee": false
+        },
+        {
+            "id": "P0-24",
+            "numero": 24,
+            "niveau": 0,
+            "longueur": 6.0,
+            "hauteur": 2.5,
+            "occupee": false
+        },
+        {
+            "id": "P0-25",
+            "numero": 25,
+            "niveau": 0,
+            "longueur": 6.0,
+            "hauteur": 2.5,
+            "occupee": false
+        }
+    ],
+    "tickets": []
+}

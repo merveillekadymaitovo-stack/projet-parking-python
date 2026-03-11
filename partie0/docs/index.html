@@ -1,0 +1,179 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>DreamPark - Documentation Générée</title>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+header {
+    background: linear-gradient(135deg, #0066cc 0%, #004c99 100%);
+    color: white;
+    padding: 20px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+header p {
+    margin: 5px 0 0 0;
+    opacity: 0.9;
+    font-size: 0.95em;
+}
+.main-container {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    height: calc(100vh - 120px);
+}
+.sidebar {
+    width: 280px;
+    background: #fff;
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 1px solid #e0e0e0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+.sidebar h2 {
+    color: #003366;
+    border-bottom: 2px solid #0066cc;
+    padding-bottom: 8px;
+    margin: 25px 0 15px 0;
+    font-size: 1.2em;
+}
+.sidebar h2:first-child {
+    margin-top: 0;
+}
+.sidebar ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 25px;
+}
+.sidebar li {
+    margin: 8px 0;
+}
+.sidebar a {
+    text-decoration: none;
+    color: #0077cc;
+    font-weight: 500;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+.sidebar a:hover {
+    background-color: #eef3fa;
+    color: #004c99;
+    border-left-color: #0066cc;
+    transform: translateX(3px);
+}
+.content {
+    flex: 1;
+    background: white;
+    padding: 0;
+    overflow: hidden;
+}
+.content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #f9f9f9;
+}
+.footer {
+    text-align: center;
+    font-size: 0.85em;
+    color: #777;
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+}
+.module-count {
+    background: #0066cc;
+    color: white;
+    font-size: 0.8em;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 8px;
+}
+.search-box {
+    margin: 15px 0;
+    padding: 10px;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95em;
+}
+.search-box:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0,102,204,0.1);
+}
+</style>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const links = document.querySelectorAll('.sidebar a');
+        const searchInput = document.getElementById('moduleSearch');
+        
+        // Marquer le lien actif
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                links.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                localStorage.setItem('lastClickedDoc', this.href);
+            });
+        });
+        
+        // Restaurer le dernier lien cliqué
+        const lastClicked = localStorage.getItem('lastClickedDoc');
+        if (lastClicked) {
+            links.forEach(link => {
+                if (link.href === lastClicked) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Fonction de recherche
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const sections = document.querySelectorAll('.sidebar > div');
+            
+            sections.forEach(section => {
+                const items = section.querySelectorAll('li');
+                let hasVisibleItems = false;
+                
+                items.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        item.style.display = '';
+                        hasVisibleItems = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Masquer les sections vides
+                const sectionHeader = section.querySelector('h2');
+                if (sectionHeader) {
+                    section.style.display = hasVisibleItems ? '' : 'none';
+                }
+            });
+        });
+        
+        // Initialiser avec le premier lien actif si aucun n'est stocké
+        if (!lastClicked && links.length > 0) {
+            links[0].classList.add('active');
+        }
+    });
+    </script>
+    </head><body><header><h1>DreamPark – Documentation Technique</h1><p>Dernière génération : 24/12/2025 16:14 • 32 modules documentés</p></header><div class='main-container'><div class='sidebar'><input type='text' id='moduleSearch' class='search-box' placeholder='Rechercher un module...'><div id='model-section'><h2>Model <span class='module-count'>12</span></h2><ul><li><a href='model.__init__.html' target='docframe' title='model.__init__'>Init</a></li><li><a href='model.abonnement.html' target='docframe' title='model.abonnement'>abonnement</a></li><li><a href='model.borne_paiement.html' target='docframe' title='model.borne_paiement'>borne_paiement</a></li><li><a href='model.client.html' target='docframe' title='model.client'>client</a></li><li><a href='model.contrat.html' target='docframe' title='model.contrat'>contrat</a></li><li><a href='model.parking.html' target='docframe' title='model.parking'>parking</a></li><li><a href='model.place.html' target='docframe' title='model.place'>place</a></li><li><a href='model.placement.html' target='docframe' title='model.placement'>placement</a></li><li><a href='model.service.html' target='docframe' title='model.service'>service</a></li><li><a href='model.statistique.html' target='docframe' title='model.statistique'>statistique</a></li><li><a href='model.teleporteur.html' target='docframe' title='model.teleporteur'>teleporteur</a></li><li><a href='model.voiture.html' target='docframe' title='model.voiture'>voiture</a></li></ul></div><div id='controller-section'><h2>Controller <span class='module-count'>5</span></h2><ul><li><a href='controller.__init__.html' target='docframe' title='controller.__init__'>Init</a></li><li><a href='controller.acces_controller.html' target='docframe' title='controller.acces_controller'>acces_controller</a></li><li><a href='controller.borne_controller.html' target='docframe' title='controller.borne_controller'>borne_controller</a></li><li><a href='controller.panneau_controller.html' target='docframe' title='controller.panneau_controller'>panneau_controller</a></li><li><a href='controller.teleporteur_controller.html' target='docframe' title='controller.teleporteur_controller'>teleporteur_controller</a></li></ul></div><div id='data-section'><h2>Data <span class='module-count'>3</span></h2><ul><li><a href='data.__init__.html' target='docframe' title='data.__init__'>Init</a></li><li><a href='data.repository.html' target='docframe' title='data.repository'>repository</a></li><li><a href='data.store.html' target='docframe' title='data.store'>store</a></li></ul></div><div id='view-section'><h2>View <span class='module-count'>1</span></h2><ul><li><a href='view.interface.html' target='docframe' title='view.interface'>interface</a></li></ul></div><div id='tests-section'><h2>Tests <span class='module-count'>11</span></h2><ul><li><a href='tests.__init__.html' target='docframe' title='tests.__init__'>Init</a></li><li><a href='tests.test_abonnement.html' target='docframe' title='tests.test_abonnement'>test_abonnement</a></li><li><a href='tests.test_client.html' target='docframe' title='tests.test_client'>test_client</a></li><li><a href='tests.test_contrat.html' target='docframe' title='tests.test_contrat'>test_contrat</a></li><li><a href='tests.test_parking.html' target='docframe' title='tests.test_parking'>test_parking</a></li><li><a href='tests.test_place.html' target='docframe' title='tests.test_place'>test_place</a></li><li><a href='tests.test_placement.html' target='docframe' title='tests.test_placement'>test_placement</a></li><li><a href='tests.test_service.html' target='docframe' title='tests.test_service'>test_service</a></li><li><a href='tests.test_statistique.html' target='docframe' title='tests.test_statistique'>test_statistique</a></li><li><a href='tests.test_teleporteur.html' target='docframe' title='tests.test_teleporteur'>test_teleporteur</a></li><li><a href='tests.test_voiture.html' target='docframe' title='tests.test_voiture'>test_voiture</a></li></ul></div></div><div class='content'><iframe name='docframe' src='welcome.html'></iframe></div></div><div class='footer'>Généré automatiquement avec Python pydoc • 24/12/2025 16:14</div></body></html>

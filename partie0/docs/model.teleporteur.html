@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module model.teleporteur</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="model.html" class="white">model</a>.teleporteur</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cetudiant%5Cdocuments%5Cprojet_python%5Cpartie0%5Cmodel%5Cteleporteur.py">c:\users\etudiant\documents\projet_python\partie0\model\teleporteur.py</a></td></tr></table>
+    <p><span class="code">Module&nbsp;teleporteur<br>
+==================<br>
+@auteurs:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Kady&nbsp;Merveille&nbsp;MAITOVO<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;annie&nbsp;claudia&nbsp;GACUTI<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Ce&nbsp;module&nbsp;définit&nbsp;la&nbsp;classe&nbsp;:class:`<a href="#Teleporteur">Teleporteur</a>`,&nbsp;représentant&nbsp;le<br>
+composant&nbsp;physique&nbsp;chargé&nbsp;de&nbsp;transporter&nbsp;un&nbsp;véhicule&nbsp;vers&nbsp;sa&nbsp;place<br>
+assignée&nbsp;dans&nbsp;le&nbsp;parking&nbsp;**DreamPark**.<br>
+&nbsp;<br>
+Contexte&nbsp;d’utilisation<br>
+----------------------<br>
+Lorsqu’un&nbsp;client&nbsp;valide&nbsp;son&nbsp;accès&nbsp;(paiement&nbsp;ou&nbsp;reconnaissance&nbsp;abonné),<br>
+le&nbsp;système&nbsp;déclenche&nbsp;automatiquement&nbsp;un&nbsp;**téléporteur**.&nbsp;&nbsp;<br>
+Celui-ci&nbsp;déplace&nbsp;le&nbsp;véhicule&nbsp;depuis&nbsp;la&nbsp;zone&nbsp;d’entrée&nbsp;vers&nbsp;la&nbsp;place<br>
+qui&nbsp;lui&nbsp;a&nbsp;été&nbsp;assignée&nbsp;par&nbsp;le&nbsp;module&nbsp;:class:`Parking`.<br>
+&nbsp;<br>
+Le&nbsp;téléporteur&nbsp;simule&nbsp;le&nbsp;processus&nbsp;de&nbsp;déplacement&nbsp;sécurisé&nbsp;et&nbsp;rapide.<br>
+Dans&nbsp;le&nbsp;contexte&nbsp;de&nbsp;la&nbsp;Partie&nbsp;0,&nbsp;il&nbsp;ne&nbsp;contient&nbsp;pas&nbsp;d’implémentation,<br>
+mais&nbsp;ses&nbsp;méthodes&nbsp;sont&nbsp;définies&nbsp;pour&nbsp;les&nbsp;futurs&nbsp;tests&nbsp;unitaires.<br>
+&nbsp;<br>
+Attributs<br>
+---------<br>
+id_teleporteur&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Identifiant&nbsp;unique&nbsp;du&nbsp;téléporteur.<br>
+estDisponible&nbsp;:&nbsp;bool<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Indique&nbsp;si&nbsp;le&nbsp;téléporteur&nbsp;est&nbsp;prêt&nbsp;à&nbsp;être&nbsp;utilisé.<br>
+placeDestination&nbsp;:&nbsp;Place<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Référence&nbsp;vers&nbsp;la&nbsp;place&nbsp;où&nbsp;la&nbsp;voiture&nbsp;doit&nbsp;être&nbsp;envoyée.<br>
+&nbsp;<br>
+Méthodes<br>
+--------<br>
+teleporter_voiture(voiture,&nbsp;place)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Lance&nbsp;le&nbsp;processus&nbsp;de&nbsp;téléportation&nbsp;du&nbsp;véhicule.<br>
+est_disponible()&nbsp;-&gt;&nbsp;bool<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Vérifie&nbsp;si&nbsp;le&nbsp;téléporteur&nbsp;est&nbsp;libre.<br>
+liberer()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Libère&nbsp;le&nbsp;téléporteur&nbsp;après&nbsp;une&nbsp;opération.<br>
+&nbsp;<br>
+Exemple<br>
+-------<br>
+&gt;&gt;&gt;&nbsp;t&nbsp;=&nbsp;<a href="#Teleporteur">Teleporteur</a>("TP-001")<br>
+&gt;&gt;&gt;&nbsp;v&nbsp;=&nbsp;Voiture("AB-123-CD",&nbsp;1.8,&nbsp;4.0)<br>
+&gt;&gt;&gt;&nbsp;p&nbsp;=&nbsp;Place(12,&nbsp;'B',&nbsp;5.0,&nbsp;2.0)<br>
+&gt;&gt;&gt;&nbsp;t.teleporter_voiture(v,&nbsp;p)</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="model.teleporteur.html#Teleporteur">Teleporteur</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Teleporteur">class <strong>Teleporteur</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Teleporteur">Teleporteur</a>(id_teleporteur)<br>
+&nbsp;<br>
+Classe&nbsp;représentant&nbsp;le&nbsp;téléporteur&nbsp;du&nbsp;parking&nbsp;DreamPark.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Teleporteur-__init__"><strong>__init__</strong></a>(self, id_teleporteur)</dt><dd><span class="code">Initialise&nbsp;un&nbsp;téléporteur&nbsp;avec&nbsp;son&nbsp;identifiant&nbsp;unique.</span></dd></dl>
+
+<dl><dt><a name="Teleporteur-est_disponible"><strong>est_disponible</strong></a>(self)</dt><dd><span class="code">Retourne&nbsp;True&nbsp;si&nbsp;le&nbsp;téléporteur&nbsp;est&nbsp;prêt&nbsp;à&nbsp;être&nbsp;utilisé.</span></dd></dl>
+
+<dl><dt><a name="Teleporteur-liberer"><strong>liberer</strong></a>(self)</dt><dd><span class="code">Libère&nbsp;le&nbsp;téléporteur&nbsp;après&nbsp;utilisation.</span></dd></dl>
+
+<dl><dt><a name="Teleporteur-teleporter_voiture"><strong>teleporter_voiture</strong></a>(self, voiture, place)</dt><dd><span class="code">Simule&nbsp;la&nbsp;téléportation&nbsp;d'une&nbsp;voiture&nbsp;vers&nbsp;une&nbsp;place&nbsp;assignée.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>

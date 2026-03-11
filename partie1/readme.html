@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DreamPark – Documentation Complète de la partie1: use case "se garer"</title>
+
+<!-- STYLE -->
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    margin: 0;
+}
+header {
+    background: #0066cc;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+main {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+main h1, main h2, main h3 { color: #004c99; }
+
+pre {
+    background: #eef3fa;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+    border-left: 4px solid #0066cc;
+}
+
+.notice {
+    background: #e7f4ff;
+    border-left: 4px solid #1a73e8;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 0.9em;
+    color: #777;
+    margin: 40px 0;
+}
+
+.mermaid {
+    background: #eef3fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #0066cc;
+}
+</style>
+
+<!-- MERMAID -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true });</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1> DreamPark – Documentation Complète de la partie1: use case "se garer"</h1>
+    <p>Projet de Parking Intelligent — Architecture MVC</p>
+</header>
+
+<main>
+
+<!-- INTRO -->
+<section id="intro">
+    <h2>1. Présentation du projet</h2>
+    <p><strong>DreamPark</strong> est un parking intelligent futuriste intégrant :</p>
+    <ul>
+        <li>Caméra de détection</li>
+        <li>Borne de ticket</li>
+        <li>Téléporteur automatisé</li>
+        <li>Panneau d'affichage dynamique</li>
+        <li>Gestion automatique des places</li>
+    </ul>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="archi">
+    <h2>2. Architecture générale (MVC)</h2>
+
+<pre>
+MODEL       → Représentation des données
+CONTROLLER  → Orchestration, règles métier
+VIEW        → Interface console
+</pre>
+
+<div class="notice">
+     <strong>La Partie 1 repose sur une architecture MVC propre, modulaire et entièrement testée.</strong>
+</div>
+
+</section>
+
+<!-- SPECIFICATIONS -->
+<section id="specs">
+    <h2>3. Spécifications Fonctionnelles — Use Case “Se garer”</h2>
+
+    <p>Le scénario principal est le stationnement automatique :</p>
+
+    <ol>
+        <li>Le véhicule arrive à un accès du parking</li>
+        <li>La caméra lit immatriculation + dimensions</li>
+        <li>Le système recherche une place compatible</li>
+        <li>Le téléporteur déplace le véhicule</li>
+        <li>La borne génère un ticket</li>
+        <li>Le panneau indique les nouvelles places disponibles</li>
+    </ol>
+</section>
+
+
+<!-- SEQUENCE DIAGRAM -->
+<section id="sequence">
+    <h2>4. Diagramme de séquence — partie1: "se garer"</h2>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Client
+    participant Caméra
+    participant AccèsController
+    participant ParkingController
+    participant Parking
+    participant BorneController
+    participant Téléporteur
+    participant PanneauAffichage
+    
+    Note over Client: Arrivée du véhicule
+    Client->>Caméra: 1. Arrivée du véhicule
+    
+    Caméra->>Caméra: 2. capturer_infos_vehicule()
+    
+    Caméra-->>AccèsController: 3. Voiture(immat, dimensions)
+    
+    AccèsController->>ParkingController: 4. trouver_place(voiture)
+    
+    ParkingController->>Parking: 5. rechercher une place compatible
+    
+    Parking-->>ParkingController: 6. Place trouvée
+    
+    ParkingController-->>AccèsController: 7. Place compatible
+    
+    AccèsController->>Parking: 8. creer_ticket(client, voiture, services)
+    
+    Parking->>Parking: 9. construire Ticket
+    
+    Parking-->>AccèsController: 10. Ticket généré
+    
+    AccèsController->>Téléporteur: 11. teleporter_vers(voiture, place)
+    
+    Téléporteur-->>BorneController: 12. marquer place occupée
+    
+    BorneController->>PanneauAffichage: 13. mettre à jour affichage
+    
+    PanneauAffichage-->>Client: 14. confirmation
+    
+    Client-->>AccèsController: 15. Ticket + Place attribuée
+</div>
+
+<h3>Commentaire du diagramme de séquence</h3>
+<p>
+Ce diagramme montre l’ensemble des interactions nécessaires pour garer automatiquement un véhicule.  
+Il met en évidence :
+</p>
+<ul>
+    <li>le rôle de la <strong>Caméra</strong> dans la capture des informations du véhicule,</li>
+    <li>la recherche de place effectuée par le <strong>ParkingController</strong>,</li>
+    <li>la création du ticket dans le <strong>Parking</strong>,</li>
+    <li>la téléportation orchestrée par le <strong>AccèsController</strong>,</li>
+    <li>la mise à jour du panneau d’affichage.</li>
+</ul>
+<p>
+Ce diagramme illustre parfaitement la séparation des responsabilités dans l’architecture MVC.
+</p>
+
+</section>
+
+<!-- ACTIVITY DIAGRAM -->
+<section>
+  <h2>5. Diagramme d’activité partie1: "Se garer"</h2>
+
+  <div class="mermaid">
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'12px'}}}%%
+flowchart TD
+    Start([Début]) --> A[Arriver devant accès]
+    A --> B[Récupérer infos voiture]
+    B --> C[Demander statut client]
+    C --> D[Analyser carte]
+    
+    D --> Decision1{Super<br/>abonné?}
+    
+    Decision1 -->|oui| E[Schéma<br/>classique]
+    E --> End1([Fin])
+    
+    Decision1 -->|non| F[Chercher place]
+    
+    F --> Decision2{Place<br/>dispo?}
+    
+    Decision2 -->|non| G[Message:<br/>Aucune place]
+    G --> End2([Fin])
+    
+    Decision2 -->|oui| H[Client abonné?]
+    
+    H --> Decision3{Abonné?}
+    
+    Decision3 -->|oui| I[Liste services]
+    I --> J[Choix service]
+    
+    Decision3 -->|non| K[Mode paiement]
+    K --> L[Proposer abonnements]
+    L --> M[Choix abonnement]
+    
+    J --> N[Délivrer ticket]
+    M --> N
+    
+    N --> O[Actionner barrière]
+    O --> End3([Fin])
+    
+    style Start fill:#8B0000
+    style End1 fill:#8B0000
+    style End2 fill:#8B0000
+    style End3 fill:#8B0000
+    style Decision1 fill:#40E0D0
+    style Decision2 fill:#40E0D0
+    style Decision3 fill:#40E0D0
+    style A fill:#00CED1
+    style B fill:#00CED1
+    style C fill:#00CED1
+    style D fill:#00CED1
+    style E fill:#00CED1
+    style F fill:#00CED1
+    style G fill:#00CED1
+    style H fill:#00CED1
+    style I fill:#00CED1
+    style J fill:#00CED1
+    style K fill:#00CED1
+    style L fill:#00CED1
+    style M fill:#00CED1
+    style N fill:#00CED1
+    style O fill:#00CED1
+  </div>
+
+<h3>Commentaire du diagramme d’activité</h3>
+<p>
+Ce diagramme décrit le déroulement logique du use case “Se garer”.  
+Il met en évidence :
+</p>
+<ul>
+    <li>la vérification du statut du client (visiteur, abonné, super-abonné),</li>
+    <li>la recherche d’une place compatible,</li>
+    <li>la gestion du cas “parking plein”,</li>
+    <li>la génération du ticket et l’ouverture de la barrière.</li>
+</ul>
+<p>
+Ce diagramme montre que le processus est conditionnel et dépend du type de client et de la disponibilité des places.
+</p>
+
+</section>
+
+<!-- CLASS DIAGRAM -->
+<section id="class-diagram">
+    <h2>6. Diagramme de classes — Partie 1</h2>
+
+<div class="mermaid">
+%%{init: {'theme':'base', 'themeVariables': {
+    'primaryColor': '#00CED1',
+    'primaryBorderColor': '#008B8B',
+    'lineColor': '#008B8B',
+    'fontSize': '12px'
+}}}%%
+classDiagram
+    direction TB
+
+    class Voiture {
+        +immatriculation : str
+        +longueur : float
+        +hauteur : float
+    }
+
+    class Place {
+        +id : str
+        +niveau : int
+        +longueur_max : float
+        +hauteur_max : float
+        +occupee : bool
+        +est_compatible(voiture) bool
+        +occuper(voiture)
+        +liberer()
+    }
+
+    class Ticket {
+        +numero : str
+        +voiture : Voiture
+        +place : Place
+        +date_entree : datetime
+        +services : list
+    }
+
+    class Parking {
+        -places : list~Place~
+        +affecter_place(voiture) Place
+        +creer_ticket(client, voiture, services) Ticket
+    }
+
+    class Camera {
+        +capturer_infos_vehicule() Voiture
+    }
+
+    class AccesController {
+        +procedure_entree()
+    }
+
+    class Teleporteur {
+        +teleporter_voiture(voiture, place)
+    }
+
+    Parking "1" --> "*" Place
+    Ticket "1" --> "1" Voiture
+    Ticket "1" --> "1" Place
+    AccesController --> Camera
+    AccesController --> Parking
+    AccesController --> Teleporteur
+</div>
+
+<h3>Commentaire du diagramme de classes</h3>
+<p>
+Ce diagramme présente la structure objet de la Partie 1.  
+Il montre :
+</p>
+<ul>
+    <li>la composition du <strong>Parking</strong> avec les <strong>Places</strong>,</li>
+    <li>la relation entre <strong>Ticket</strong>, <strong>Voiture</strong> et <strong>Place</strong>,</li>
+    <li>le rôle central de <strong>AccesController</strong> dans l’orchestration du use case,</li>
+    <li>la capture des données par la <strong>Caméra</strong>,</li>
+    <li>la téléportation assurée par le <strong>Téléporteur</strong>.</li>
+</ul>
+<p>
+Ce diagramme confirme que la Partie 1 respecte parfaitement le modèle MVC et prépare la Partie 2.
+</p>
+
+</section>
+
+<!-- MODELS -->
+<section id="models">
+    <h2>7. Modèles (model/)</h2>
+
+    <h3> Voiture</h3>
+    <p>Immatriculation, dimensions, compatibilité place.</p>
+
+    <h3> Place</h3>
+    <p>Dimensions, occupation, libération, compatibilité véhicule.</p>
+
+    <h3> Parking</h3>
+    <p>Création de 45 places, affectation, libération, stockage JSON.</p>
+
+    <h3> Ticket</h3>
+    <p>Numéro auto-incrémenté, services convertis, cohérence totale.</p>
+</section>
+
+<!-- CONTROLLERS -->
+<section id="controllers">
+    <h2>8. Contrôleurs (controller/)</h2>
+    <ul>
+        <li><strong>AccesController</strong> – orchestre tout le scénario</li>
+        <li>CameraController</li>
+        <li>ParkingController</li>
+        <li>BorneController</li>
+        <li>PanneauController</li>
+        <li>TeleporteurController</li>
+    </ul>
+</section>
+
+<!-- VIEWS -->
+<section id="views">
+    <h2>9. Vues (view/)</h2>
+
+    <h3>ConsoleView — IHM console</h3>
+    <p>Permet de lancer une simulation avec affichage textuel.</p>
+
+<pre>
+python -m view.view_console
+</pre>
+
+</section>
+
+<!-- TESTS -->
+<section id="tests">
+   <h2>10. Tests unitaires et d’intégration</h2>
+
+   <p>La Partie 1 comporte un ensemble complet de tests assurant la stabilité de chaque module :</p>
+
+    <ul>
+        <li><code>test_voiture.py</code></li>
+        <li><code>test_place.py</code></li>
+        <li><code>test_parking.py</code></li>
+        <li><code>test_ticket.py</code></li>
+        <li><code>test_client.py</code></li>
+        <li><code>test_service.py</code></li>
+        <li><code>test_abonnement.py</code></li>
+        <li><code>test_acces_controller.py</code></li>
+        <li><code>test_panneau_controller.py</code></li>
+        <li><code>test_integration.py</code></li>
+    </ul>
+
+    <h3>Tests des contrôleurs</h3>
+    <ul>
+        <li>test_acces_controller.py → 4 tests</li>
+        <li>test_panneau_controller.py → 3 tests</li>
+    </ul>
+
+    <h3>Tests d'intégration</h3>
+    <ul>
+        <li>test_integration.py → 3 tests</li>
+    </ul>
+
+    <h3>pour executer les tests:</h3>
+<pre>
+cd partie1
+python -m pytest 
+</pre>
+
+</section>
+
+<!-- EXECUTION -->
+<section id="run">
+    <h2>11. Exécution — Partie 1</h2>
+
+<pre>
+cd partie1
+python main.py
+</pre>
+
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+    <h2>12. Auteur</h2>
+    <p>Projet réalisé par <strong>kady merveille MAITOVO & annie claudia GACUTI</strong><br>Licence Informatique SHS — UT2J</p>
+</section>
+
+</main>
+
+<div class="footer">
+    DreamPark © Projet universitaire – Tous droits réservés
+</div>
+
+</body>
+</html>

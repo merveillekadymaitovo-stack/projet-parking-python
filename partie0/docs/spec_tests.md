@@ -1,0 +1,62 @@
+ # Spécification des tests — Projet DreamPark 
+## 1. Format 
+Chaque test est décrit selon le modèle **Given / When / Then**. 
+## 2. Exemples par classe 
+### Classe Place 
+- **T1** : Given une place niveau 'B', numéro 5 
+- When identifiant() est appelé 
+- Then retourne 'B5'
+-  - **T2** : Given une place nouvellement créée 
+-  When est_libre() est appelé 
+-  Then retourne True 
+-  - **T3** : Given une place occupée 
+-  When est_libre() est appelé 
+-  Then retourne False 
+-  ### Classe Parking 
+-  - **T4** : Given deux appels à Parking.instance() 
+-  When on compare les objets 
+-  Then ils sont identiques 
+-  - **T5** : Given une voiture compatible et une place libre 
+-  When rechercher_place() est appelé 
+-  Then retourne la place 
+-  - **T6** : Given toutes les places occupées 
+-  When rechercher_place() est appelé 
+-  Then retourne None 
+-  ### Classe Client 
+-  - **T7** : Given un client sans abonnement 
+-  When s_abonner() est appelé 
+-  Then monAbonnement devient actif 
+-  - **T8** : Given un client abonné 
+-  When se_desabonner() est appelé T
+-  hen monAbonnement devient None 
+-  - **T9** : Given un client abonné 
+-  When demander_livraison() est appelé 
+-  Then un Service est créé 
+-  ### Classe Abonnement 
+-  - **T10** : Given un abonnement inactif 
+-  When activer() est appelé 
+-  Then actif devient True 
+-  - **T11** : Given un abonnement actif 
+-  When desactiver() est appelé 
+-  Then actif devient False 
+-  - **T12** : Given un abonnement Premium 
+-  When avantages() est appelé 
+-  Then retourne ['Livraison véhicule', 'Entretien prioritaire'] 
+-  ### Classe Contrat 
+-  - **T13** : Given un contrat actif 
+-  When rompre_contrat() est appelé 
+-  Then estEnCours devient False 
+-  ### Classe Placement 
+-  - **T14** : Given une voiture et une place 
+-  When Placement est créé 
+-  Then les attributs sont corrects 
+-  - **T15** : Given un placement actif 
+-  When partir_place() est appelé 
+-  Then la place est libérée 
+-  ### Classe Statistique 
+-  - **T16** : Given une instance de Statistique 
+-  When consulter_statistiques() est appelé 
+-  Then retourne un rapport 
+-  - **T17** : Given une instance de Statistique 
+-  When editer_statistiques() est appelé 
+-  Then génère un rapport
